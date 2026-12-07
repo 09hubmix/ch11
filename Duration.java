@@ -5,11 +5,9 @@ public class Duration {
 	private int totalSeconds;
 	
     public Duration(int hours, int minutes, int seconds) {
-        this.hours = hours;
-        this.minutes = minutes;
-        this.seconds = seconds;
-        seconds = seconds%60;
-        
+        this.hours = hours + minutes/60;
+        this.minutes = minutes%60 + seconds/60;
+        this.seconds = seconds%60;
     }
 
     public int getHours() {
@@ -23,5 +21,8 @@ public class Duration {
     }
     
     public int getTotalSeconds() {
+		int totalSeconds = 0;
+		totalSeconds += hours * 60 * 60 + minutes * 60 + seconds;
 		return totalSeconds;
 	}
+}
